@@ -47,6 +47,25 @@ python scripts/extract_text.py mydeck/deck.pptx
 slidep template-reuse shots mydeck/deck.pptx mydeck/preview --long-edge 1400
 ```
 
+## 自检脚本
+
+```bash
+python scripts/check_layout.py deck.pptx                 # 默认阈值
+python scripts/check_layout.py deck.pptx --min-fill 0.6  # 填充率提到 60%
+python scripts/check_layout.py deck.pptx --max-blank 0.2 # 空白率上限收到 20%
+python scripts/check_layout.py deck.pptx --min-font 14   # 最小字号要求 14pt
+```
+
+| 检查项 | 抓什么 | 默认阈值 |
+|---|---|---|
+| 出界 | 元素超出画布或压到页脚 | 0 容忍 |
+| 文本重叠 | 按字数与字号估算文字实际占位后再判相交 | 0 容忍 |
+| 小字号 | 正文低于可读下限 | 11pt |
+| 空白率 | 全页 32px 网格的未覆盖比例 | > 40% 警告 |
+| **横向填充率** | 单行文字占框宽过低，右侧留白 | < 50% 警告 |
+
+填充率检查会跳过图注（15px 以下）、大标题（30px 以上）、居中与右对齐、加粗短标签——这些「短」是设计意图，不是排版缺陷。
+
 ## 目录结构
 
 ```

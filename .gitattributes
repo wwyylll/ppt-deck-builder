@@ -1,0 +1,9 @@
+# 统一换行符，避免 Windows 上提交把 LF 转成 CRLF
+* text=auto eol=lf
+
+# 二进制与 Office 文件不做换行转换
+*.pptx binary
+*.docx binary
+*.xlsx binary
+*.jpg binary
+*.png binary

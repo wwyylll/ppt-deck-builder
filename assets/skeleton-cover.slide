@@ -1,0 +1,87 @@
+const T = {
+  main: '#0F4C81', dark: '#0A3358', mid: '#3D7EA6',
+  paper: '#FFFFFF', page: '#F3F6FA', light: '#E8F0F7',
+  ink: '#1A2430', sub: '#4A5566', mute: '#6B7887', line: '#D9E2EC'
+};
+const NAV = ['章节一', '章节二', '章节三', '章节四'];
+const ACTIVE = -1;
+const stats = [
+  { k: '1811', u: '年', d: '最早的记载' },
+  { k: '95%', u: '以上', d: '关键指标' },
+  { k: '237.8', u: '亿元', d: '市场规模' }
+];
+
+<Slide style={{ width: 1280, height: 720, padding: 0, position: 'relative', overflow: 'hidden', background: T.dark }}>
+
+    {/* 全幅主视觉：高度 860 让 cover 裁切后仍盖住 72~720 */}
+    <Image src="assets/cover.jpg" style={{ position: 'absolute', left: 0, top: 72, width: 1280, height: 860, objectFit: 'cover' }} />
+
+    {/* 冷调压色：把杂色统一到深蓝 */}
+    <Box style={{ position: 'absolute', left: 0, top: 72, width: 1280, height: 648, background: 'rgba(10,51,88,0.30)' }} />
+
+    {/* 顶部压暗，与白色顶栏衔接 */}
+    <Box style={{ position: 'absolute', left: 0, top: 72, width: 1280, height: 120, background: 'linear-gradient(180deg, rgba(10,51,88,0.55) 0%, rgba(10,51,88,0) 100%)' }} />
+
+    {/* 左侧渐变文字区 */}
+    <Box style={{ position: 'absolute', left: 0, top: 72, width: 900, height: 648, background: 'linear-gradient(90deg, rgba(10,51,88,0.97) 0%, rgba(10,51,88,0.94) 38%, rgba(10,51,88,0.66) 58%, rgba(10,51,88,0.16) 76%, rgba(10,51,88,0) 88%)' }} />
+
+    {/* 顶部导航条 */}
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 72, background: T.paper, flexDirection: 'row', alignItems: 'center', paddingLeft: 56, paddingRight: 56, boxShadow: '0 2px 10px rgba(10,51,88,0.16)' }}>
+        <Image src="assets/logo.png" style={{ position: 'absolute', left: 44, top: 11, width: 165, height: 50 }} />
+        <Box style={{ width: 150 }} />
+        <Box style={{ flex: 1 }} />
+        <Box style={{ flexDirection: 'row', gap: 34, alignItems: 'center' }}>
+            {NAV.map((t, i) => (
+                <Box key={i} style={{ flexDirection: 'column', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 15, color: i === ACTIVE ? T.main : T.mute, fontWeight: i === ACTIVE ? 'bold' : 'normal' }}>{t}</Text>
+                    <Box style={{ width: 24, height: 3, background: i === ACTIVE ? T.main : 'transparent', marginTop: 5 }} />
+                </Box>
+            ))}
+        </Box>
+    </Box>
+
+    {/* 眉标 */}
+    <Box style={{ position: 'absolute', left: 72, top: 124, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Box style={{ width: 28, height: 3, background: T.mid }} />
+        <Text style={{ fontSize: 13, color: '#B8D4E8', letterSpacing: 3 }}>课程汇报 · 2026.12</Text>
+    </Box>
+
+    {/* 主标题 */}
+    <Text style={{ position: 'absolute', left: 72, top: 158, fontSize: 56, color: T.paper, fontWeight: 'bold', lineHeight: 1.2 }}>主标题六个字</Text>
+    <Text style={{ position: 'absolute', left: 72, top: 252, fontSize: 24, color: '#B8D4E8', lineHeight: 1.4 }}>副标题：一句话说清这项技术是什么</Text>
+
+    {/* 一句话定调 */}
+    <Box style={{ position: 'absolute', left: 72, top: 330, width: 620 }}>
+        <Text style={{ fontSize: 17, color: '#D6E4F0', lineHeight: 1.7 }}>这里放一句全篇的定调句，两行以内，不要超过 50 字。</Text>
+    </Box>
+
+    {/* 数据条 */}
+    <Box style={{ position: 'absolute', left: 72, top: 462, flexDirection: 'row', gap: 34 }}>
+        {stats.map((s, i) => (
+            <Box key={i} style={{ flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 4 }}>
+                    <Text style={{ fontSize: 36, color: T.paper, fontWeight: 'bold', lineHeight: 1.1 }}>{s.k}</Text>
+                    <Text style={{ fontSize: 14, color: '#9FBFD8', marginBottom: 6 }}>{s.u}</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#9FBFD8', marginTop: 2 }}>{s.d}</Text>
+            </Box>
+        ))}
+    </Box>
+
+    {/* 署名 */}
+    <Box style={{ position: 'absolute', left: 72, top: 594, flexDirection: 'row', alignItems: 'center', gap: 30 }}>
+        <Text style={{ fontSize: 13, color: '#8FB0CB' }}>汇报人</Text>
+        <Text style={{ fontSize: 18, color: T.paper }}>姓名</Text>
+        <Text style={{ fontSize: 13, color: '#8FB0CB' }}>汇报时间</Text>
+        <Text style={{ fontSize: 18, color: T.paper }}>2026.12</Text>
+    </Box>
+
+    {/* 右下角工艺窗口等补充信息（可选） */}
+    <Box style={{ position: 'absolute', left: 930, top: 606, width: 284, alignItems: 'flex-end' }}>
+        <Text style={{ fontSize: 11, color: '#8FB0CB', letterSpacing: 1 }}>补充信息标签</Text>
+        <Text style={{ fontSize: 13, color: '#D6E4F0', marginTop: 4 }}>补充信息内容</Text>
+    </Box>
+
+    {/* 页脚分隔线 */}
+    <Box style={{ position: 'absolute', left: 56, top: 652, width: 1168, height: 1, background: 'rgba(255,255,255,0.22)' }} />
+</Slide>

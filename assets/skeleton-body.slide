@@ -1,0 +1,63 @@
+const T = {
+  main: '#0F4C81', dark: '#0A3358', mid: '#3D7EA6',
+  paper: '#FFFFFF', page: '#F3F6FA', light: '#E8F0F7',
+  ink: '#1A2430', sub: '#4A5566', mute: '#6B7887', line: '#D9E2EC'
+};
+const SH = '0 6px 16px rgba(10,51,88,0.10)';
+const NAV = ['章节一', '章节二', '章节三', '章节四'];
+const ACTIVE = 0;
+const PAGE = '04';
+const items = [
+  { t: '第一点', d: '一句话说明，控制在 30 字以内。' },
+  { t: '第二点', d: '一句话说明，控制在 30 字以内。' },
+  { t: '第三点', d: '一句话说明，控制在 30 字以内。' }
+];
+
+<Slide style={{ width: 1280, height: 720, padding: 0, position: 'relative', overflow: 'hidden', background: T.page }}>
+
+    {/* 顶部导航条 */}
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 72, background: T.paper, flexDirection: 'row', alignItems: 'center', paddingLeft: 56, paddingRight: 56, boxShadow: '0 2px 10px rgba(10,51,88,0.10)' }}>
+        <Image src="assets/logo.png" style={{ position: 'absolute', left: 44, top: 11, width: 165, height: 50 }} />
+        <Box style={{ width: 150 }} />
+        <Box style={{ flex: 1 }} />
+        <Box style={{ flexDirection: 'row', gap: 34, alignItems: 'center' }}>
+            {NAV.map((t, i) => (
+                <Box key={i} style={{ flexDirection: 'column', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 15, color: i === ACTIVE ? T.main : T.mute, fontWeight: i === ACTIVE ? 'bold' : 'normal' }}>{t}</Text>
+                    <Box style={{ width: 24, height: 3, background: i === ACTIVE ? T.main : 'transparent', marginTop: 5 }} />
+                </Box>
+            ))}
+        </Box>
+    </Box>
+
+    {/* 标题区 */}
+    <Box style={{ position: 'absolute', left: 56, top: 88, width: 1168 }}>
+        <Text style={{ fontSize: 13, color: T.main, fontWeight: 'bold', letterSpacing: 2 }}>01 · 章节一</Text>
+        <Text style={{ fontSize: 30, color: T.dark, fontWeight: 'bold', marginTop: 5 }}>这一页要回答的问题是什么？</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 56, top: 154, width: 1168, height: 1, background: T.line }} />
+
+    {/* 三卡内容区 */}
+    <Box style={{ position: 'absolute', left: 56, top: 178, width: 1168, flexDirection: 'row', gap: 20 }}>
+        {items.map((it, i) => (
+            <Box key={i} style={{ flex: 1, background: T.paper, borderRadius: 12, padding: 24, flexDirection: 'column', boxShadow: SH }}>
+                <Text style={{ fontSize: 13, color: T.mid, fontWeight: 'bold' }}>{'0' + (i + 1)}</Text>
+                <Text style={{ fontSize: 19, color: T.ink, fontWeight: 'bold', marginTop: 10 }}>{it.t}</Text>
+                <Text style={{ fontSize: 15, color: T.sub, lineHeight: 1.5, marginTop: 8 }}>{it.d}</Text>
+            </Box>
+        ))}
+    </Box>
+
+    {/* 结论条（可选，同一份稿子不超过三分之一页使用） */}
+    <Box style={{ position: 'absolute', left: 56, top: 598, width: 1168, background: T.main, borderRadius: 10, padding: '13px 24px', flexDirection: 'row', alignItems: 'center', gap: 14, boxShadow: '0 6px 16px rgba(15,76,129,0.24)' }}>
+        <Text style={{ fontSize: 15, color: '#FFC107', fontWeight: 'bold' }}>结论</Text>
+        <Box style={{ flex: 1 }}>
+            <Text style={{ fontSize: 18, color: T.paper, lineHeight: 1.3 }}>一句判断句，控制在 40 字以内。</Text>
+        </Box>
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', left: 56, top: 652, width: 1168, height: 1, background: T.line }} />
+    <Text style={{ position: 'absolute', left: 56, top: 666, fontSize: 12, color: T.mute }}>来源：在这里写清资料出处</Text>
+    <Text style={{ position: 'absolute', left: 1176, top: 664, fontSize: 13, color: T.main, fontWeight: 'bold' }}>{PAGE}</Text>
+</Slide>
